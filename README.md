@@ -1,28 +1,24 @@
-# proyectoDB24-Jurado-Palenque
-Proyecto integrador de Base de Datos.
+# Casa Ramírez - Sistema de control de stock y ventas
 
+Trabajo práctico de Análisis y diseño. Sistema web hecho solo con **HTML, CSS y JavaScript** (no necesita servidor ni base de datos instalada).
 
-# Descripción
-Proyecto desarrollado para la cátedra Base de Datos.
+## Cómo probarlo
+- **Local:** abrir el archivo `index.html` con el navegador (doble clic).
+- **En internet (GitHub Pages):** subir la carpeta a un repositorio, entrar a *Settings → Pages*, elegir la rama `main` y la carpeta `/ (root)`. GitHub da un link para ver el sistema.
 
-# Objetivo
-Diseñar e implementar una base de datos relacional que permita organizar y administrar la información de SIMA Centro de Diagnóstico.
+La primera vez aparece la pantalla de instalación. Hay dos opciones:
+1. **Cargar datos de demostración** (recomendado para probar): crea productos, clientes, proveedores y ventas de ejemplo, y estos usuarios:
 
-# Características
-- Modelo de datos relacional.
-- Tablas relacionadas mediante claves primarias y foráneas.
-- Normalización hasta la Tercera Forma Normal (3FN).
-- Integridad referencial.
-- Organización de la información.
+| Rol | Usuario | Contraseña |
+|---|---|---|
+| Dueño | `dueno` | `dueno123` |
+| Administración | `administracion` | `admin123` |
+| Mostrador | `mostrador` | `mostrador123` |
 
-# Tecnologías utilizadas
-- MySQL 8.
-- MySQL Workbench.
-- Laragon.
+2. **Crear el usuario dueño** y empezar con el sistema vacío.
 
-# Integrantes
-- Jurado Ariel Orlando
-- Palenque Agustín Francisco 
+El dueño puede borrar todos los datos desde la pantalla de inicio y empezar de nuevo.
 
-# Profesor
-Manuel Serrano.
+## Qué incluye
+Ventas por nombre o código de barras, venta por peso o medida, varios medios de pago, fiados con límite de crédito y cuenta corriente, cobro de deudas, facturación electrónica (simulada), descuento automático de stock, alertas de stock mínimo, productos con baja lógica, precios con historial y actualización masiva, proveedores y compras, lista de faltantes, reportes (ventas, ganancia real, deudores), usuarios con roles y permisos.
+

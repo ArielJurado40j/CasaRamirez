@@ -1,0 +1,98 @@
+/* ==========================================================================
+   ESTILOS DEL SISTEMA - versión básica
+   Los colores y medidas principales están en las variables de abajo (:root).
+   Para modernizar el diseño más adelante alcanza con cambiar estas variables
+   y después ir ajustando cada sección.
+   ========================================================================== */
+
+:root {
+    --color-principal: #2c5364;
+    --color-principal-oscuro: #1f3b48;
+    --color-fondo: #f4f6f7;
+    --color-texto: #222222;
+    --color-borde: #cfd8dc;
+    --color-exito: #2e7d32;
+    --color-error: #c62828;
+    --color-alerta: #ef6c00;
+    --radio: 4px;
+}
+
+/* ---------- Generales ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--color-fondo); color: var(--color-texto); font-size: 15px; }
+h1 { font-size: 22px; margin: 0 0 15px; color: var(--color-principal); }
+h2 { font-size: 18px; margin: 20px 0 10px; color: var(--color-principal); }
+a { color: var(--color-principal); }
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera { background: var(--color-principal); color: #ffffff; }
+.cabecera-contenido { max-width: 1100px; margin: 0 auto; padding: 10px 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.nombre-sistema { color: #ffffff; font-weight: bold; font-size: 18px; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 5px 15px; flex: 1; }
+.menu a, .usuario-actual a { color: #ffffff; text-decoration: none; }
+.menu a:hover, .usuario-actual a:hover { text-decoration: underline; }
+.usuario-actual { font-size: 13px; }
+.usuario-actual a { margin-left: 8px; font-weight: bold; }
+
+/* ---------- Contenido ---------- */
+.contenedor { max-width: 1100px; margin: 20px auto; padding: 0 15px; min-height: 70vh; }
+.pie { text-align: center; font-size: 12px; color: #607d8b; padding: 15px; }
+.tarjeta { background: #ffffff; border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 15px; margin-bottom: 15px; }
+.fila { display: flex; flex-wrap: wrap; gap: 15px; }
+.fila > .tarjeta { flex: 1 1 250px; }
+.numero-grande { font-size: 28px; font-weight: bold; color: var(--color-principal); }
+
+/* ---------- Mensajes ---------- */
+.mensaje { padding: 10px 15px; border-radius: var(--radio); margin-bottom: 15px; border: 1px solid; }
+.mensaje-exito { background: #e8f5e9; border-color: var(--color-exito); color: var(--color-exito); }
+.mensaje-error { background: #ffebee; border-color: var(--color-error); color: var(--color-error); }
+.alerta { color: var(--color-alerta); font-weight: bold; }
+
+/* ---------- Tablas ---------- */
+.tabla-contenedor { overflow-x: auto; margin-bottom: 15px; }
+.tabla { width: 100%; border-collapse: collapse; background: #ffffff; }
+.tabla th, .tabla td { border: 1px solid var(--color-borde); padding: 7px 9px; text-align: left; font-size: 14px; }
+.tabla th { background: #e3eaee; }
+.tabla .derecha, .derecha { text-align: right; }
+.fila-baja { color: #90a4ae; }
+
+/* ---------- Formularios ---------- */
+.formulario { background: #ffffff; border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 15px; max-width: 650px; }
+.formulario label { display: block; margin: 10px 0 3px; font-weight: bold; font-size: 14px; }
+.formulario .casilla label { display: inline; font-weight: normal; }
+input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 7px; border: 1px solid var(--color-borde); border-radius: var(--radio); font-size: 15px; background: #ffffff;
+}
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; }
+.filtros > div { flex: 1 1 150px; }
+.filtros label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+
+/* ---------- Botones ---------- */
+.boton, button { display: inline-block; background: var(--color-principal); color: #ffffff; border: none; border-radius: var(--radio); padding: 8px 14px; font-size: 14px; cursor: pointer; text-decoration: none; }
+.boton:hover, button:hover { background: var(--color-principal-oscuro); }
+.boton-secundario { background: #78909c; }
+.boton-peligro { background: var(--color-error); }
+.boton-chico { padding: 4px 9px; font-size: 13px; }
+.acciones { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Pantalla de ingreso ---------- */
+.caja-ingreso { max-width: 360px; margin: 60px auto; }
+
+/* ---------- Pantalla de venta ---------- */
+.venta-columnas { display: flex; flex-wrap: wrap; gap: 15px; }
+.venta-columna { flex: 1 1 400px; }
+.resultados-busqueda button { display: block; width: 100%; text-align: left; background: #ffffff; color: var(--color-texto); border: 1px solid var(--color-borde); margin-top: 3px; }
+.resultados-busqueda button:hover { background: #e3eaee; }
+.total-venta { font-size: 26px; font-weight: bold; text-align: right; margin: 10px 0; }
+.renglon-pago { display: flex; gap: 8px; margin-bottom: 6px; }
+.venta-columna input[type="number"] { width: 100%; }
+.tabla input[type="number"] { width: 90px; }
+
+/* ---------- Pantallas chicas (celular y tablet) ---------- */
+@media (max-width: 600px) {
+    .cabecera-contenido { flex-direction: column; align-items: flex-start; }
+    .tabla th, .tabla td { font-size: 13px; padding: 5px; }
+}
+@media print {
+    .cabecera, .pie, .acciones, .no-imprimir { display: none; }
+}

@@ -43,24 +43,31 @@ function redibujar() {
 }
 
 // Arma el encabezado con el menú, según el rol del usuario
+// Arma un enlace del menú. Si estamos parados en esa sección (o es la dirección exacta) lo resalta.
+function enlaceMenu(direccion, texto, inicioDeRuta) {
+    var rutaActual = location.hash.slice(1).split('?')[0];
+    var esLaActual = inicioDeRuta === '' ? rutaActual === direccion.slice(1) : rutaActual.indexOf(inicioDeRuta) === 0;
+    return '<a href="' + direccion + '" class="' + (esLaActual ? 'activo' : '') + '">' + texto + '</a>';
+}
+
 function dibujarEncabezado() {
     var usuario = usuarioActual();
     var html = '<header class="cabecera"><div class="cabecera-contenido">' +
                '<a class="nombre-sistema" href="#/inicio">Casa Ramírez</a>';
     if (usuario) {
         html += '<nav class="menu">' +
-                '<a href="#/inicio">Inicio</a>' +
-                '<a href="#/ventas/nueva">Nueva venta</a>' +
-                '<a href="#/ventas">Ventas</a>' +
-                '<a href="#/productos">Productos</a>' +
-                '<a href="#/clientes">Clientes</a>';
+                enlaceMenu('#/inicio', '🏠 Inicio', '') +
+                '<a href="#/ventas/nueva" class="menu-venta">🛒 Nueva venta</a>' +
+                enlaceMenu('#/ventas', '🧾 Ventas', '') +
+                enlaceMenu('#/productos', '📦 Productos', '/productos') +
+                enlaceMenu('#/clientes', '👥 Clientes', '/clientes');
         if (tieneRol([ROL_DUENO, ROL_ADMINISTRACION])) {
-            html += '<a href="#/compras">Compras</a><a href="#/compras/proveedores">Proveedores</a><a href="#/facturas">Facturas</a>';
+            html += enlaceMenu('#/compras', '🚚 Compras', '/compras') + enlaceMenu('#/facturas', '📄 Facturas', '/facturas');
         }
         if (tieneRol([ROL_DUENO])) {
-            html += '<a href="#/reportes">Reportes</a><a href="#/usuarios">Usuarios</a>';
+            html += enlaceMenu('#/reportes', '📊 Reportes', '/reportes') + enlaceMenu('#/usuarios', '⚙️ Usuarios', '/usuarios');
         }
-        html += '</nav><div class="usuario-actual">' + escapar(usuario.nombre) + ' (' + escapar(usuario.rol.toLowerCase()) + ') ' +
+        html += '</nav><div class="usuario-actual"><span>👤 ' + escapar(usuario.nombre) + '</span> ' +
                 '<a href="#/salir" id="botonSalir">Salir</a></div>';
     }
     return html + '</div></header>';

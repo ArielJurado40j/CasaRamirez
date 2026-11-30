@@ -59,7 +59,7 @@ function pantallaFacturas(parametros, contenedor) {
         filas += '<tr><td><a href="#/ventas/ver?id=' + factura.id_venta + '">' + factura.id_venta + '</a></td>' +
             '<td>' + formatearFecha(venta.fecha_venta) + '</td><td>' + factura.tipo_factura + '</td><td>' + numeroDeComprobante(factura) + '</td>' +
             '<td>' + (factura.cae ? escapar(factura.cae) : '-') + '</td><td class="derecha">' + formatearDinero(factura.importe_total) + '</td>' +
-            '<td>' + factura.estado + '</td><td>' +
+            '<td>' + etiquetaEstado(factura.estado) + '</td><td>' +
             (factura.estado !== 'APROBADA' ? '<button type="button" class="boton-chico boton-reintentar" data-id="' + factura.id_venta + '">Reintentar</button>' : '') + '</td></tr>';
     });
     if (facturas.length === 0) { filas = '<tr><td colspan="8">Todavía no hay facturas.</td></tr>'; }

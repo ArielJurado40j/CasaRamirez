@@ -11,18 +11,27 @@ function pantallaInicio(parametros, contenedor) {
     var puedeAdministrar = tieneRol([ROL_DUENO, ROL_ADMINISTRACION]);
 
     contenedor.innerHTML =
-        '<h1>Bienvenido, ' + escapar(usuarioActual().nombre) + '</h1>' +
-        '<div class="fila">' +
-        '<div class="tarjeta">Ventas de hoy<div class="numero-grande">' + formatearDinero(sumar(ventasDeHoy, 'total')) + '</div>' + ventasDeHoy.length + ' venta(s)</div>' +
-        '<div class="tarjeta">Productos con stock bajo<div class="numero-grande">' + cantidadStockBajo + '</div>' +
-            (puedeAdministrar ? '<a href="#/productos/faltantes">Ver lista de faltantes</a>' : '') + '</div>' +
-        '<div class="tarjeta">Clientes con deuda<div class="numero-grande">' + cantidadDeudores + '</div><a href="#/clientes">Ver clientes</a></div>' +
-        '<div class="tarjeta">Facturas sin aprobar<div class="numero-grande">' + cantidadFacturasPendientes + '</div>' +
-            (puedeAdministrar ? '<a href="#/facturas">Ver facturas</a>' : '') + '</div>' +
+        '<h1>Hola, ' + escapar(usuarioActual().nombre) + ' 👋</h1>' +
+        // Botones grandes con lo que más se usa todos los días
+        '<div class="accesos">' +
+            '<a class="acceso acceso-venta" href="#/ventas/nueva"><span class="icono">🛒</span>Vender</a>' +
+            '<a class="acceso" href="#/productos"><span class="icono">📦</span>Productos y stock</a>' +
+            '<a class="acceso" href="#/clientes"><span class="icono">👥</span>Clientes y deudas</a>' +
+            '<a class="acceso" href="#/ventas"><span class="icono">🧾</span>Ventas realizadas</a>' +
         '</div>' +
-        '<div class="acciones"><a class="boton" href="#/ventas/nueva">Registrar una venta</a>' +
-        (tieneRol([ROL_DUENO]) ? '<button type="button" id="botonReiniciar" class="boton-peligro">Borrar todos los datos del sistema</button>' : '') +
-        '</div>';
+        // Resumen del día: solo se pinta de naranja cuando hay algo que atender
+        '<div class="fila">' +
+        '<div class="tarjeta resumen resumen-exito">Ventas de hoy<div class="numero-grande">' + formatearDinero(sumar(ventasDeHoy, 'total')) + '</div>' +
+            '<span class="texto-suave">' + ventasDeHoy.length + ' venta(s)</span></div>' +
+        '<div class="tarjeta resumen ' + (cantidadStockBajo > 0 ? 'resumen-alerta' : '') + '">Stock bajo<div class="numero-grande">' + cantidadStockBajo + '</div>' +
+            ((puedeAdministrar && cantidadStockBajo > 0) ? '<a href="#/productos/faltantes">Ver qué hay que comprar</a>' :
+                '<span class="texto-suave">' + (cantidadStockBajo > 0 ? 'productos por reponer' : 'Todo en orden') + '</span>') + '</div>' +
+        '<div class="tarjeta resumen ' + (cantidadDeudores > 0 ? 'resumen-alerta' : '') + '">Clientes con deuda<div class="numero-grande">' + cantidadDeudores + '</div>' +
+            '<span class="texto-suave">' + (cantidadDeudores > 0 ? 'tienen saldo pendiente' : 'Nadie debe nada') + '</span></div>' +
+        ((puedeAdministrar && cantidadFacturasPendientes > 0) ?
+            '<div class="tarjeta resumen resumen-alerta">Facturas sin aprobar<div class="numero-grande">' + cantidadFacturasPendientes + '</div><a href="#/facturas">Revisar facturas</a></div>' : '') +
+        '</div>' +
+        (tieneRol([ROL_DUENO]) ? '<div class="acciones"><button type="button" id="botonReiniciar" class="boton-peligro boton-chico">Borrar todos los datos del sistema</button></div>' : '');
 
     // Solo el dueño puede borrar todo (sirve para empezar de cero)
     var botonReiniciar = document.getElementById('botonReiniciar');

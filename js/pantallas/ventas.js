@@ -124,24 +124,24 @@ function pantallaNuevaVenta(parametros, contenedor) {
     var carrito = [];   // productos agregados: {id, descripcion, precio, cantidad, permiteDecimal}
 
     contenedor.innerHTML =
-        '<h1>Nueva venta</h1><form id="formularioVenta"><div class="venta-columnas">' +
+        '<h1>Nueva venta</h1><form id="formularioVenta" novalidate><div class="venta-columnas">' +
         // Columna izquierda: buscar productos y ver el carrito
         '<div class="venta-columna">' +
-            '<div class="tarjeta"><label for="buscador">Buscar producto (nombre o código de barras)</label>' +
-            '<input type="text" id="buscador" autocomplete="off" autofocus><div id="resultadosBusqueda" class="resultados-busqueda"></div></div>' +
+            '<div class="tarjeta"><label for="buscador">1. Buscá el producto (nombre o código de barras)</label>' +
+            '<input type="text" id="buscador" autocomplete="off" autofocus placeholder="Escribí o escaneá el código..."><div id="resultadosBusqueda" class="resultados-busqueda"></div></div>' +
             '<div class="tabla-contenedor"><table class="tabla"><thead><tr><th>Producto</th><th>Cantidad</th><th class="derecha">Precio</th><th class="derecha">Subtotal</th><th></th></tr></thead>' +
             '<tbody id="renglonesCarrito"></tbody></table></div></div>' +
         // Columna derecha: cliente, total y formas de pago
         '<div class="venta-columna"><div class="tarjeta">' +
             '<div class="total-venta">Total: <span id="totalVenta">$ 0,00</span></div>' +
-            '<label for="id_cliente">Cliente (obligatorio solo si se fía)</label>' +
+            '<label for="id_cliente">Cliente <span class="texto-suave">(solo si se fía)</span></label>' +
             '<select id="id_cliente"><option value="">Consumidor final</option>' + opciones(clientes, 'id_cliente', 'nombre_cliente', '') + '</select>' +
-            '<h2>Pagos</h2><div id="listaPagos"></div>' +
-            '<button type="button" id="botonAgregarPago" class="boton-secundario boton-chico">+ Agregar pago</button>' +
-            '<label for="monto_fiado">Monto a fiado (queda en la cuenta corriente del cliente)</label>' +
-            '<input type="number" id="monto_fiado" min="0" step="0.01" value="0">' +
-            '<p>Falta cobrar: <strong id="faltaCobrar">$ 0,00</strong></p>' +
-            '<div class="acciones"><button type="submit">Confirmar venta</button>' +
+            '<h2>2. ¿Cómo paga?</h2><div id="listaPagos"></div>' +
+            '<button type="button" id="botonAgregarPago" class="boton-secundario boton-chico">+ Otro medio de pago</button>' +
+            '<label for="monto_fiado">Monto a fiado <span class="texto-suave">(queda como deuda del cliente)</span></label>' +
+            '<input type="number" id="monto_fiado" min="0" step="any" value="0">' +
+            '<p class="falta-cobrar">Falta cobrar: <strong id="faltaCobrar">$ 0,00</strong></p>' +
+            '<div class="acciones"><button type="submit" class="boton-exito boton-grande">✔ Confirmar venta</button>' +
             '<a class="boton boton-secundario" href="#/ventas/nueva" id="botonCancelar">Cancelar</a></div>' +
         '</div></div></div></form>';
 
@@ -176,8 +176,7 @@ function pantallaNuevaVenta(parametros, contenedor) {
         renglonesCarrito.innerHTML = '';
         carrito.forEach(function (producto, posicion) {
             var fila = document.createElement('tr');
-            var paso = producto.permiteDecimal ? '0.001' : '1';
-            fila.innerHTML = '<td></td><td><input type="number" min="0" step="' + paso + '" value="' + producto.cantidad + '"></td>' +
+            fila.innerHTML = '<td></td><td><input type="number" min="0" step="any" value="' + producto.cantidad + '"></td>' +
                 '<td class="derecha">' + formatearDinero(producto.precio) + '</td>' +
                 '<td class="derecha">' + formatearDinero(producto.precio * producto.cantidad) + '</td>' +
                 '<td><button type="button" class="boton-peligro boton-chico">Quitar</button></td>';
@@ -239,7 +238,7 @@ function pantallaNuevaVenta(parametros, contenedor) {
         var renglon = document.createElement('div');
         renglon.className = 'renglon-pago';
         renglon.innerHTML = '<select>' + opciones(mediosDePago, 'id_medio_pago', 'nombre', '') + '</select>' +
-            '<input type="number" min="0" step="0.01" placeholder="Monto"><button type="button" class="boton-peligro boton-chico">X</button>';
+            '<input type="number" min="0" step="any" placeholder="Monto"><button type="button" class="boton-peligro boton-chico">X</button>';
         renglon.querySelector('input').addEventListener('input', actualizarFalta);
         renglon.querySelector('button').addEventListener('click', function () { renglon.remove(); actualizarFalta(); });
         listaPagos.appendChild(renglon);
@@ -308,7 +307,7 @@ function pantallaListadoVentas(parametros, contenedor) {
         filas += '<tr class="' + (venta.estado === 'ANULADA' ? 'fila-baja' : '') + '"><td>' + venta.id_venta + '</td>' +
             '<td>' + formatearFecha(venta.fecha_venta) + '</td><td>' + (cliente ? escapar(cliente.nombre_cliente) : 'Consumidor final') + '</td>' +
             '<td>' + escapar(vendedor ? vendedor.nombre : '') + '</td><td class="derecha">' + formatearDinero(venta.total) + '</td>' +
-            '<td>' + venta.estado + '</td><td>' + (factura ? factura.estado : '-') + '</td>' +
+            '<td>' + etiquetaEstado(venta.estado) + '</td><td>' + (factura ? etiquetaEstado(factura.estado) : '-') + '</td>' +
             '<td><a class="boton boton-chico" href="#/ventas/ver?id=' + venta.id_venta + '">Ver</a></td></tr>';
     });
     if (ventas.length === 0) { filas = '<tr><td colspan="8">No hay ventas en esas fechas.</td></tr>'; }
@@ -376,7 +375,7 @@ function pantallaVerVenta(parametros, contenedor) {
         '<br>Vendedor: ' + escapar(vendedor ? vendedor.nombre : '') + '</div>' +
         '<div class="tabla-contenedor"><table class="tabla"><thead><tr><th>Producto</th><th class="derecha">Cantidad</th><th class="derecha">Precio</th><th class="derecha">Subtotal</th></tr></thead><tbody>' +
         filasRenglones + '<tr><th colspan="3" class="derecha">Total</th><th class="derecha">' + formatearDinero(venta.total) + '</th></tr></tbody></table></div>' +
-        '<h2>Pagos</h2><ul>' + listaPagos + '</ul><h2>Factura electrónica</h2>' + textoFactura +
+        '<h2>2. ¿Cómo paga?</h2><ul>' + listaPagos + '</ul><h2>Factura electrónica</h2>' + textoFactura +
         '<div class="acciones no-imprimir">' + botones + '</div>';
 
     var botonFacturar = document.getElementById('botonFacturar');

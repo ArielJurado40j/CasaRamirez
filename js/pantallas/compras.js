@@ -126,13 +126,13 @@ function pantallaListadoCompras(parametros, contenedor) {
     var filas = '';
     compras.forEach(function (compra) {
         filas += '<tr><td>' + compra.id_compra + '</td><td>' + formatearFecha(compra.fecha) + '</td><td>' + escapar(obtener('proveedor', compra.id_proveedor).razon_social) + '</td>' +
-            '<td class="derecha">' + formatearDinero(compra.total) + '</td><td>' + compra.estado + '</td>' +
+            '<td class="derecha">' + formatearDinero(compra.total) + '</td><td>' + etiquetaEstado(compra.estado) + '</td>' +
             '<td><a class="boton boton-chico" href="#/compras/ver?id=' + compra.id_compra + '">Ver</a></td></tr>';
     });
     if (compras.length === 0) { filas = '<tr><td colspan="6">Todavía no hay compras.</td></tr>'; }
 
     contenedor.innerHTML =
-        '<h1>Compras a proveedores</h1><div class="acciones"><a class="boton" href="#/compras/nueva">Nueva compra</a></div>' +
+        '<h1>Compras a proveedores</h1><div class="acciones"><a class="boton boton-exito" href="#/compras/nueva">+ Nueva compra</a><a class="boton boton-secundario" href="#/compras/proveedores">Proveedores</a></div>' +
         '<div class="tabla-contenedor"><table class="tabla"><thead><tr><th>N°</th><th>Fecha</th><th>Proveedor</th><th class="derecha">Total</th><th>Estado</th><th></th></tr></thead>' +
         '<tbody>' + filas + '</tbody></table></div>';
 }

@@ -41,7 +41,7 @@ function pantallaListadoProductos(parametros, contenedor) {
         '<div><label for="id_rubro">Rubro</label><select id="id_rubro" name="id_rubro"><option value="0">Todos</option>' + opciones(listar('rubro'), 'id_rubro', 'nombre_rubro', idRubro) + '</select></div>' +
         '<div class="casilla"><label><input type="checkbox" name="ver_bajas" ' + (verBajas ? 'checked' : '') + '> Ver dados de baja</label></div>' +
         '<div><button type="submit">Buscar</button></div></form>' +
-        (puedeModificar ? '<div class="acciones no-imprimir"><a class="boton" href="#/productos/formulario">Nuevo producto</a>' +
+        (puedeModificar ? '<div class="acciones no-imprimir"><a class="boton boton-exito" href="#/productos/formulario">+ Nuevo producto</a>' +
             '<a class="boton boton-secundario" href="#/productos/precios">Actualizar precios</a>' +
             '<a class="boton boton-secundario" href="#/productos/faltantes">Lista de faltantes</a>' +
             '<a class="boton boton-secundario" href="#/productos/rubros">Rubros</a></div>' : '') +

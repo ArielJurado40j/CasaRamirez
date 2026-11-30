@@ -17,11 +17,11 @@ function pantallaIngreso(parametros, contenedor) {
     }
 
     contenedor.innerHTML =
-        '<div class="caja-ingreso"><h1>Ingresar al sistema</h1>' +
+        '<div class="caja-ingreso"><h1>🔧 Casa Ramírez</h1>' +
         '<form class="formulario" id="formularioIngreso">' +
         '<label for="nombre">Usuario</label><input type="text" id="nombre" name="nombre" required autofocus>' +
         '<label for="contrasena">Contraseña</label><input type="password" id="contrasena" name="contrasena" required>' +
-        '<div class="acciones"><button type="submit">Ingresar</button></div></form>' + ayudaDemostracion + '</div>';
+        '<div class="acciones"><button type="submit" class="boton-grande">Ingresar</button></div></form>' + ayudaDemostracion + '</div>';
 
     document.getElementById('formularioIngreso').addEventListener('submit', function (evento) {
         evento.preventDefault();

@@ -29,7 +29,7 @@ function pantallaListadoClientes(parametros, contenedor) {
         '<div><label for="texto">Buscar por nombre</label><input type="text" id="texto" name="texto" value="' + escapar(parametros.texto || '') + '"></div>' +
         '<div class="casilla"><label><input type="checkbox" name="solo_deudores" ' + (soloDeudores ? 'checked' : '') + '> Solo con deuda</label></div>' +
         '<div><button type="submit">Buscar</button></div></form>' +
-        (puedeModificar ? '<div class="acciones no-imprimir"><a class="boton" href="#/clientes/formulario">Nuevo cliente</a></div>' : '') +
+        (puedeModificar ? '<div class="acciones no-imprimir"><a class="boton boton-exito" href="#/clientes/formulario">+ Nuevo cliente</a></div>' : '') +
         '<div class="tabla-contenedor"><table class="tabla"><thead><tr><th>Cliente</th><th>Teléfono</th><th class="derecha">Límite de crédito</th><th class="derecha">Saldo (deuda)</th><th></th></tr></thead>' +
         '<tbody>' + filas + '</tbody></table></div>';
 

@@ -9,7 +9,7 @@ function pantallaListadoUsuarios(parametros, contenedor) {
             '<td><a class="boton boton-chico" href="#/usuarios/formulario?id=' + usuario.id_usuario + '">Editar</a></td></tr>';
     });
     contenedor.innerHTML =
-        '<h1>Usuarios</h1><div class="acciones"><a class="boton" href="#/usuarios/formulario">Nuevo usuario</a></div>' +
+        '<h1>Usuarios</h1><div class="acciones"><a class="boton boton-exito" href="#/usuarios/formulario">+ Nuevo usuario</a></div>' +
         '<div class="tabla-contenedor"><table class="tabla"><thead><tr><th>Usuario</th><th>Rol</th><th>Sucursal</th><th>Estado</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>';
 }
 

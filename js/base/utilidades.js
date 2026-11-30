@@ -156,3 +156,11 @@ function activarFiltros(contenedor, ruta) {
         navegar(ruta + '?' + parametros.toString());
     });
 }
+
+// Muestra un estado (COMPLETADA, ANULADA, APROBADA...) como una etiqueta de color: verde = bien, naranja = pendiente, rojo = problema.
+function etiquetaEstado(estado) {
+    var colores = { COMPLETADA: 'exito', APROBADA: 'exito', RECIBIDA: 'exito', PENDIENTE: 'alerta', ANULADA: 'error', RECHAZADA: 'error' };
+    var clase = colores[estado] ? 'etiqueta-' + colores[estado] : '';
+    var texto = estado.charAt(0) + estado.slice(1).toLowerCase();
+    return '<span class="etiqueta ' + clase + '">' + escapar(texto) + '</span>';
+}
